@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class DashboardBottomBar extends StatelessWidget {
-  const DashboardBottomBar({super.key});
+  const DashboardBottomBar({super.key, this.onLeftTap, this.onRightTap});
+
+  final VoidCallback? onLeftTap;
+  final VoidCallback? onRightTap;
 
   @override
   Widget build(BuildContext context) {
@@ -14,23 +17,41 @@ class DashboardBottomBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                border: Border.all(color: SignInTheme.fieldHint.withAlpha(77)),
-                borderRadius: BorderRadius.circular(8),
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onLeftTap,
+              borderRadius: BorderRadius.circular(8),
+              child: SizedBox(
+                width: 40,
+                height: 40,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: SignInTheme.fieldHint.withAlpha(77),
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
               ),
             ),
           ),
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                border: Border.all(color: SignInTheme.fieldHint.withAlpha(77)),
-                borderRadius: BorderRadius.circular(8),
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onRightTap,
+              borderRadius: BorderRadius.circular(8),
+              child: SizedBox(
+                width: 40,
+                height: 40,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: SignInTheme.fieldHint.withAlpha(77),
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
               ),
             ),
           ),

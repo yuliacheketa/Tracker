@@ -7,6 +7,7 @@ import 'package:todo_app/components/sign_in/register_prompt.dart';
 import 'package:todo_app/components/sign_in/sign_in_primary_button.dart';
 import 'package:todo_app/components/sign_in/sign_in_screen_title.dart';
 import 'package:todo_app/components/sign_in/sign_in_secondary_button.dart';
+import 'package:todo_app/routes/app_routes.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class SignInPage extends StatelessWidget {
@@ -50,13 +51,28 @@ class SignInPage extends StatelessWidget {
                           const SizedBox(height: 15),
                           const AuthRoundedField(hintText: 'Password'),
                           const SizedBox(height: 30),
-                          const SignInPrimaryButton(label: 'Sign in'),
+                          SignInPrimaryButton(
+                            label: 'Sign in',
+                            onPressed: () {
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                AppRoutes.home,
+                                (route) => false,
+                              );
+                            },
+                          ),
                           const SizedBox(height: 16),
                           const ForgotPasswordLink(),
                           const SizedBox(height: 48),
                           const RegisterPrompt(),
                           const SizedBox(height: 12),
-                          const SignInSecondaryButton(label: 'Register'),
+                          SignInSecondaryButton(
+                            label: 'Register',
+                            onPressed: () {
+                              Navigator.of(
+                                context,
+                              ).pushNamed(AppRoutes.register);
+                            },
+                          ),
                           const SizedBox(height: 32),
                         ],
                       ),

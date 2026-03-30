@@ -7,6 +7,7 @@ import 'package:todo_app/components/habit_tracker/habit_tracker_main_title.dart'
 import 'package:todo_app/components/habit_tracker/habit_tracker_progress_ring.dart';
 import 'package:todo_app/components/habit_tracker/habit_tracker_settings_card.dart';
 import 'package:todo_app/components/habit_tracker/habit_tracker_tagline.dart';
+import 'package:todo_app/routes/app_routes.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class HabitTrackerPage extends StatelessWidget {
@@ -60,7 +61,18 @@ class HabitTrackerPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const DashboardBottomBar(),
+                      DashboardBottomBar(
+                        onLeftTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.home);
+                        },
+                        onRightTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.goals);
+                        },
+                      ),
                     ],
                   ),
                 ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:todo_app/components/register/register_header.dart';
 import 'package:todo_app/components/sign_in/auth_rounded_field.dart';
 import 'package:todo_app/components/sign_in/sign_in_primary_button.dart';
+import 'package:todo_app/routes/app_routes.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class RegisterPage extends StatelessWidget {
@@ -42,7 +43,9 @@ class RegisterPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           const SizedBox(height: 21),
-                          const RegisterHeader(),
+                          RegisterHeader(
+                            onBack: () => Navigator.of(context).pop(),
+                          ),
                           const SizedBox(height: 174),
                           const AuthRoundedField(hintText: 'Email adress'),
                           const SizedBox(height: 15),
@@ -50,7 +53,15 @@ class RegisterPage extends StatelessWidget {
                           const SizedBox(height: 15),
                           const AuthRoundedField(hintText: 'Password'),
                           const SizedBox(height: 30),
-                          const SignInPrimaryButton(label: 'Register'),
+                          SignInPrimaryButton(
+                            label: 'Register',
+                            onPressed: () {
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                AppRoutes.home,
+                                (route) => false,
+                              );
+                            },
+                          ),
                           const SizedBox(height: 32),
                         ],
                       ),

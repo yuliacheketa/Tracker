@@ -7,6 +7,7 @@ import 'package:todo_app/components/dashboard/dashboard_completed_task_card.dart
 import 'package:todo_app/components/dashboard/dashboard_greeting.dart';
 import 'package:todo_app/components/dashboard/dashboard_page_title.dart';
 import 'package:todo_app/components/dashboard/dashboard_section_heading.dart';
+import 'package:todo_app/routes/app_routes.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -50,7 +51,13 @@ class DashboardPage extends StatelessWidget {
                                 const SizedBox(height: 34),
                                 const DashboardSectionHeading(title: 'Tasks'),
                                 const SizedBox(height: 19),
-                                const DashboardActiveTaskCard(),
+                                DashboardActiveTaskCard(
+                                  onTap: () {
+                                    Navigator.of(
+                                      context,
+                                    ).pushNamed(AppRoutes.details);
+                                  },
+                                ),
                                 const SizedBox(height: 28),
                                 const DashboardSectionHeading(
                                   title: 'Completed tasks',
@@ -72,7 +79,18 @@ class DashboardPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const DashboardBottomBar(),
+                      DashboardBottomBar(
+                        onLeftTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.habitTracker);
+                        },
+                        onRightTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.goals);
+                        },
+                      ),
                     ],
                   ),
                 ),

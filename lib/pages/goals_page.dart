@@ -7,6 +7,7 @@ import 'package:todo_app/components/goals/goals_accomplished_hint.dart';
 import 'package:todo_app/components/goals/goals_main_title.dart';
 import 'package:todo_app/components/goals/goals_milestone_card.dart';
 import 'package:todo_app/components/goals/goals_subtitle.dart';
+import 'package:todo_app/routes/app_routes.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class GoalsPage extends StatelessWidget {
@@ -69,7 +70,18 @@ class GoalsPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const DashboardBottomBar(),
+                      DashboardBottomBar(
+                        onLeftTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.home);
+                        },
+                        onRightTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.settings);
+                        },
+                      ),
                     ],
                   ),
                 ),

@@ -6,6 +6,7 @@ import 'package:todo_app/components/settings/settings_links_card.dart';
 import 'package:todo_app/components/settings/settings_notifications_card.dart';
 import 'package:todo_app/components/settings/settings_section_label.dart';
 import 'package:todo_app/components/sign_in/sign_in_secondary_button.dart';
+import 'package:todo_app/routes/app_routes.dart';
 import 'package:todo_app/theme/sign_in_theme.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -74,13 +75,34 @@ class SettingsPage extends StatelessWidget {
                                   secondLine: 'Deactivate account',
                                 ),
                                 const SizedBox(height: 28),
-                                const SignInSecondaryButton(label: 'Log out'),
+                                SignInSecondaryButton(
+                                  label: 'Log out',
+                                  onPressed: () {
+                                    Navigator.of(
+                                      context,
+                                    ).pushNamedAndRemoveUntil(
+                                      AppRoutes.signIn,
+                                      (route) => false,
+                                    );
+                                  },
+                                ),
                               ],
                             ),
                           ),
                         ),
                       ),
-                      const DashboardBottomBar(),
+                      DashboardBottomBar(
+                        onLeftTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.home);
+                        },
+                        onRightTap: () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.habitTracker);
+                        },
+                      ),
                     ],
                   ),
                 ),
